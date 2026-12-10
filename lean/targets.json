@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-131459-EBDC-hardin-a233177-four-row-seven-step-recurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let $a(n)$ count the $4\\times n$ arrays $x$ with entries in $\\{0,1,2,3,4,5\\}$. Index the rows and columns from $0$. The arrays must satisfy these conditions.\n\n- The top-left entry $x_{0,0}$ is $0$.\n- For every pair of cells $(r,j)$ and $(s,j+1)$ with $\\lvert r-s\\rvert\\le 1$, the two entries are unequal and their sum is not $5$.\n- In row-major order, every occurrence of $2$, $3$, or $4$ has an earlier $1$, and every occurrence of $3$ has an earlier $2$.\n\nIs it true that for every integer $n>8$,\n$$\n\\begin{aligned}\na(n) ={}& 64a(n-1)+3328a(n-2)-77824a(n-3)\\\\\n&-1441792a(n-4)+28311552a(n-5)\\\\\n&+33554432a(n-6)-1073741824a(n-7).\n\\end{aligned}\n$$",
+          "title": "Hardin’s order-seven recurrence for four-row six-colour arrays (OEIS A233177)",
+          "value": "The recurrence and the seven counts at widths $2$ through $8$ determine every later term in this complementary-pair exclusion sequence."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，令 $a(n)$ 为元素取自 $\\{0,1,2,3,4,5\\}$ 的 $4\\times n$ 数组 $x$ 的个数。行和列均从 $0$ 起编号。数组须满足以下条件。\n\n- 左上角的元素 $x_{0,0}$ 为 $0$。\n- 对任意满足 $\\lvert r-s\\rvert\\le 1$ 的相邻列格子 $(r,j)$ 和 $(s,j+1)$，两格的元素不相等，且两数之和不为 $5$。\n- 按从上到下、每行从左到右的顺序读取时，每个 $2$、$3$、$4$ 前面都已有一个 $1$，且每个 $3$ 前面都已有一个 $2$。\n\n是否对所有整数 $n>8$ 都有下式？\n$$\n\\begin{aligned}\na(n) ={}& 64a(n-1)+3328a(n-2)-77824a(n-3)\\\\\n&-1441792a(n-4)+28311552a(n-5)\\\\\n&+33554432a(n-6)-1073741824a(n-7).\n\\end{aligned}\n$$",
+          "title": "Hardin 关于四行六色数组的七阶递推猜想（OEIS A233177）",
+          "value": "该递推式与宽度 $2$ 至 $8$ 的七个计数共同确定这条互补色对排斥数列的所有后续项。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin"
+        ],
+        "locator": "OEIS A233177, FORMULA (%F), the line beginning “Empirical: a(n) = 64*a(n-1)” and ending “for n>8”. NAME (%N) defines the arrays. OFFSET (%O) is 1,1.",
+        "path": "README.md",
+        "prior_credit": "R. H. Hardin’s OEIS entry records the recurrence as empirical. TrureTuring proves it at every width n > 8 in D5.S3.Combinatorics.TraceAvoidingArrays.HardinA233177Ladder.result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "revision": "50b935d624dcddd77818ce3337d212997739ebcf",
+        "sha256": "ca0100fc6a217d6273bfdba29d789585e5fd6fd3ff785ebc85408161dd7dcee5"
+      },
+      "state": "preparing",
+      "target_digest": "d85ca5a9c3b06e15b81db051a6a01f7fc38cfe257e52b39a40c7fa4caca4e13b"
+    }
+  }
 }
