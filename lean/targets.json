@@ -24,6 +24,30 @@
           "value": "该递推式与宽度 $2$ 至 $8$ 的七个计数共同确定这条互补色对排斥数列的所有后续项。"
         }
       },
+      "review": {
+        "boundary_cases": "Width one has a first cell and no horizontal or diagonal bonds. The recurrence first applies at width nine, when all seven lag widths are at least two.",
+        "correspondence": {
+          "conclusion": "The goal is the positive seven-lag equality of integer-cast counts with the original signs, coefficients and lags at all widths at least nine.",
+          "correspondence": "The two row inequalities encode absolute row distance at most one, r*n+j orders the cells, and substituting width n+9 matches every coefficient and lag in Hardin’s formula.",
+          "definitions": "Fin 4 × Fin n → Fin 6 is the finite array type. Legal checks the first cell, the three bond directions and row-major precedence. The filtered cardinality is a.",
+          "hypotheses": "The array entries are 0 through 5. The top-left cell is 0, tested bonds exclude equal and complementary entries, and earlier colour witnesses are required only when their implications are triggered.",
+          "reviewer": "site-review-p3xMP4mhJc5abK46KnntHhLjzEVuFTzG-o6f_C7tFT4",
+          "scope": "This review covers the four-row empirical recurrence in A233177. Separate source entries give corresponding fixed-height questions for two, three, five and six rows.",
+          "source_statement": "OEIS A233177 NAME fixes the array count, OFFSET starts the sequence at one, and the empirical FORMULA entry asserts this seven-lag recurrence at every width greater than eight."
+        },
+        "dependencies": "The frozen file imports Mathlib and builds the count directly from finite functions, decidable predicates and filtered cardinality. The fixed TrureTuring theorem supplies the proof in a separate solution file.",
+        "domains": "The display defines counts at positive widths, uses zero-based finite cell indices and takes values from the six-colour palette. Recurrence arithmetic takes place over the integers.",
+        "evidence": {
+          "audit_sha256": "8111277168d4ef7728690e298dcea85bb0cae1ca0b1b614848136b12f5f7081f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d5b758c3fdc31fd0b555cf3fac46bad884d008dfa882409b90c1cc41c8cad78f"
+        },
+        "nonvacuity": "Filling all rows with the same alternating column sequence 0,1,0,1 gives a legal array at each positive width and shows that the recurrence quantifies over inhabited array counts.",
+        "preparer": "site-publication-50b935d624dcddd77818ce3337d212997739ebcf",
+        "reviewer": "site-review-p3xMP4mhJc5abK46KnntHhLjzEVuFTzG-o6f_C7tFT4",
+        "source_sha256": "ca0100fc6a217d6273bfdba29d789585e5fd6fd3ff785ebc85408161dd7dcee5",
+        "target_digest": "d85ca5a9c3b06e15b81db051a6a01f7fc38cfe257e52b39a40c7fa4caca4e13b"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "50b935d624dcddd77818ce3337d212997739ebcf",
         "sha256": "ca0100fc6a217d6273bfdba29d789585e5fd6fd3ff785ebc85408161dd7dcee5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d85ca5a9c3b06e15b81db051a6a01f7fc38cfe257e52b39a40c7fa4caca4e13b"
     }
   }

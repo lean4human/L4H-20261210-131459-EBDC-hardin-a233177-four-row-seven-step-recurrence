@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The definition accepts natural width zero internally. The top-left witness excludes that width, and the recurrence only uses widths at least two.",
+      "clause": "finite-array-count",
+      "conclusion": "HardinA233177Target.a is the cardinality of the filtered finite function space, so each legal array contributes exactly once.",
+      "definitions": "Fin 4 × Fin n gives the zero-based cell indices and Fin 6 gives exactly the six colours 0 through 5.",
+      "dependencies": "The count uses Mathlib finite function enumeration, Finset filtering, cardinality and the local decidable legality predicate.",
+      "hypotheses": "A candidate array has the specified dimensions and palette. The Legal filter enforces the top-left, bond and row-major restrictions.",
+      "nonvacuity": "At every positive width, columns filled alternately with 0 and 1 give a legal example and show that the counted family is inhabited.",
+      "quantifiers": "For each positive width, the count ranges over every array with four rows, that many columns and one colour at each cell.",
+      "scope_and_credit": "The literal four-row count comes from the NAME field of Hardin’s A233177. OFFSET 1,1 specifies the starting index one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Even at width one the sole column is zero and the top-left restriction applies. At width zero no column can witness it.",
+      "clause": "top-left-zero",
+      "conclusion": "The existential test is equivalent to the prescribed value x at row zero and column zero for all positive widths.",
+      "definitions": "Row zero is the first member of Fin 4. The predicate j.val = 0 identifies the first column inside Fin n.",
+      "dependencies": "This clause is the first conjunct of Legal and uses the ordinary finite index and colour equalities from Mathlib.",
+      "hypotheses": "The array is over the stated four-row grid. A positive width ensures that its first column is available.",
+      "nonvacuity": "The alternating-column example has first column entirely zero, so it satisfies the required first-cell value at every positive width.",
+      "quantifiers": "For each array, one column index with value zero must exist and the cell in row zero at that index must have value zero.",
+      "scope_and_credit": "Hardin explicitly prescribes the top-left zero in NAME. The frozen statement uses zero-based indexing to express that same condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The last column has no successor. Row bounds isolate only horizontal, diagonal and antidiagonal pairs, leaving pairs within a column outside this test.",
+      "clause": "adjacent-columns",
+      "conclusion": "The two Fin 6 colours must differ, and the sum of their natural values must differ from five. This excludes both equality and complementary colours.",
+      "definitions": "The pair of row inequalities is equivalent to an absolute row difference at most one. The proof h constructs the successor column index.",
+      "dependencies": "Legal constructs the right cell with h and tests the colour values as naturals, so the complementary-pair test uses ordinary addition.",
+      "hypotheses": "The two cells are in successive columns and have equal rows or neighbouring rows. Both cells lie within the finite grid.",
+      "nonvacuity": "In alternating uniform 0 and 1 columns, every tested pair has two distinct entries summing to one.",
+      "quantifiers": "For every column with a successor and every pair of Fin 4 rows, the legality implication applies whenever the two row values differ by at most one.",
+      "scope_and_credit": "The three directions and the forbidden values x and 5 minus x are from Hardin’s NAME field. The frozen formulation expresses those same bonds.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first position neither trigger can be satisfied if it fires. The prescribed first colour 0 satisfies both implications there.",
+      "clause": "row-major-order",
+      "conclusion": "Each triggered condition gets its own earlier witness of the required colour, exactly as the two implications in normal specify.",
+      "definitions": "The natural index row times width plus column enumerates each row left to right and exhausts an earlier row before a later row.",
+      "dependencies": "Legal conjoins normal, which uses natural row-major indices and strict comparison across all cells in the finite product.",
+      "hypotheses": "A value 2, 3 or 4 at p triggers the earlier-1 condition, and a value 3 at p triggers the earlier-2 condition.",
+      "nonvacuity": "The alternating-column arrays use only 0 and 1, so all row-major implications hold in those legal examples.",
+      "quantifiers": "For every cell p, each applicable implication requires some cell q strictly earlier in the row-major order. Both implications apply to colour 3.",
+      "scope_and_credit": "The ordering of the first relevant appearances is Hardin’s in NAME. The existential clauses express the same strict precedence for every occurrence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At width one every first-cell-zero column has no bond constraints, and its row-major legality still depends only on the occurring colours.",
+      "clause": "optional-colours",
+      "conclusion": "Missing colours are permitted when no triggered witness requires them. The precedence statements have the intended interpretation on absent colours.",
+      "definitions": "A function into Fin 6 specifies the allowed values. The stated count filters these functions by Legal without a surjectivity condition.",
+      "dependencies": "The normal implications and the adjacent and top-left conditions are the checks used by the finite filter. None imposes palette coverage.",
+      "hypotheses": "If colour 2, 3 or 4 occurs, an earlier 1 must occur. An occurrence of colour 3 also requires an earlier 2.",
+      "nonvacuity": "Alternating columns of 0 and 1 exhibit legal arrays which omit 2, 3, 4 and 5 together, for all positive widths.",
+      "quantifiers": "Each colour witness is conditional on a triggering entry in the array. No clause quantifies over the palette to require all its colours to appear.",
+      "scope_and_credit": "The reading is consistent with the source examples and the dossier’s statement echo at line 35, which explicitly permits an absent colour.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the left width is nine and all lag widths are eight through two. Width eight falls outside Hardin’s recurrence assertion.",
+      "clause": "signed-order-seven-recurrence",
+      "conclusion": "The affirmative claim is an equality over the integers with lag coefficients 64, 3328, -77824, -1441792, 28311552, 33554432 and -1073741824 in order.",
+      "definitions": "The left side counts the legal arrays at width w. The terms on the right use the identical finite count at widths from w minus one to w minus seven.",
+      "dependencies": "Each natural count is cast to ℤ before the signed arithmetic. The same literal definition is used at the conclusion width and every lag.",
+      "hypotheses": "The source lower bound is strictly greater than eight and applies to the width. The recurrence assumes no extra restrictions on the array count.",
+      "nonvacuity": "The natural binder includes zero and all larger naturals. Every count in the equation is defined on a positive width and has a legal example.",
+      "quantifiers": "There is a recurrence equality for every integer width w greater than eight. The Lean binder ranges over every natural n with w = n + 9.",
+      "scope_and_credit": "OEIS FORMULA gives the empirical order-seven equality. TrureTuring’s later result at the fixed commit establishes that exact positive direction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d5b758c3fdc31fd0b555cf3fac46bad884d008dfa882409b90c1cc41c8cad78f",
+  "repository": "lean4human/L4H-20261210-131459-EBDC-hardin-a233177-four-row-seven-step-recurrence",
+  "reviewer_operation": "site-review-p3xMP4mhJc5abK46KnntHhLjzEVuFTzG-o6f_C7tFT4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The audit accounts for each defining condition in Hardin’s NAME, the positive start from OFFSET and the whole empirical FORMULA with its strict width bound. The frozen assumptions are represented by conditional colour witnesses and integer casts. Within the A233177 entry the examples, family cross-reference and finite data serve as context for the single recurrence assertion.",
+  "source_digest": "ca0100fc6a217d6273bfdba29d789585e5fd6fd3ff785ebc85408161dd7dcee5",
+  "target_id": "proposition"
+}

@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, let $a(n)$ count the $4\\times n$ arrays $x$ with entries in $\\{0,1,2,3,4,5\\}$. Index the rows and columns from $0$. The arrays must satisfy these conditions.",
+      "id": "finite-array-count",
+      "lean_fragment": "def HardinA233177Target.a (n : ℕ) : ℕ :=\n  (Finset.univ.filter (fun A : Fin 4 × Fin n → Fin 6 => HardinA233177Target.Legal A)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- The top-left entry $x_{0,0}$ is $0$.",
+      "id": "top-left-zero",
+      "lean_fragment": "def HardinA233177Target.Legal {n : ℕ} (A : Fin 4 × Fin n → Fin 6) : Prop :=\n  (∃ j : Fin n, j.val = 0 ∧ A (0, j) = 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- For every pair of cells $(r,j)$ and $(s,j+1)$ with $\\lvert r-s\\rvert\\le 1$, the two entries are unequal and their sum is not $5$.",
+      "id": "adjacent-columns",
+      "lean_fragment": "    (∀ (j : Fin n) (h : j.val + 1 < n) (r s : Fin 4),\n      (r.val ≤ s.val + 1 ∧ s.val ≤ r.val + 1) →\n      A (r, j) ≠ A (s, ⟨j.val + 1, h⟩) ∧\n        (A (r, j)).val + (A (s, ⟨j.val + 1, h⟩)).val ≠ 5) ∧ HardinA233177Target.normal A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- In row-major order, every occurrence of $2$, $3$, or $4$ has an earlier $1$, and every occurrence of $3$ has an earlier $2$.",
+      "id": "row-major-order",
+      "lean_fragment": "def HardinA233177Target.normal {n : ℕ} (A : Fin 4 × Fin n → Fin 6) : Prop :=\n  ∀ p,\n    ((A p = 2 ∨ A p = 3 ∨ A p = 4) →\n      ∃ q, q.1.val * n + q.2.val < p.1.val * n + p.2.val ∧ A q = 1) ∧\n    (A p = 3 →\n      ∃ q, q.1.val * n + q.2.val < p.1.val * n + p.2.val ∧ A q = 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A colour may be absent. The recurrence is an equality in $\\mathbb{Z}$.",
+      "id": "optional-colours",
+      "lean_fragment": "def HardinA233177Target.normal {n : ℕ} (A : Fin 4 × Fin n → Fin 6) : Prop :=\n  ∀ p,\n    ((A p = 2 ∨ A p = 3 ∨ A p = 4) →\n      ∃ q, q.1.val * n + q.2.val < p.1.val * n + p.2.val ∧ A q = 1) ∧\n    (A p = 3 →\n      ∃ q, q.1.val * n + q.2.val < p.1.val * n + p.2.val ∧ A q = 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that for every integer $n>8$,\n$$\n\\begin{aligned}\na(n) ={}& 64a(n-1)+3328a(n-2)-77824a(n-3)\\\\\n&-1441792a(n-4)+28311552a(n-5)\\\\\n&+33554432a(n-6)-1073741824a(n-7).\n\\end{aligned}\n$$",
+      "id": "signed-order-seven-recurrence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, (HardinA233177Target.a (n+9) : ℤ) =\n    64 * (HardinA233177Target.a (n+8) : ℤ) + 3328 * (HardinA233177Target.a (n+7) : ℤ) -\n      77824 * (HardinA233177Target.a (n+6) : ℤ) - 1441792 * (HardinA233177Target.a (n+5) : ℤ) +\n      28311552 * (HardinA233177Target.a (n+4) : ℤ) + 33554432 * (HardinA233177Target.a (n+3) : ℤ) -\n      1073741824 * (HardinA233177Target.a (n+2) : ℤ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-50b935d624dcddd77818ce3337d212997739ebcf",
+  "reading": {
+    "en": {
+      "contribution": "The target asks for the signed integer recurrence for the directly counted four-row arrays at every width greater than eight. TrureTuring’s fixed result addresses that full range and count.",
+      "credit": "R. H. Hardin is credited for OEIS A233177 and its empirical recurrence. The later formal proof is credited to the TrureTuring contributors through HardinA233177Ladder.result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "motivation": "Hardin’s OEIS entry supplies a sequence defined by a finite array count and lists an empirical recurrence. The relation would determine all counts from width nine onward using the seven counts at widths two through eight.",
+      "statement": "For each positive integer $n$, let $a(n)$ count the $4\\times n$ arrays $x$ with entries in $\\{0,1,2,3,4,5\\}$. Index the rows and columns from $0$. The arrays must satisfy these conditions.\n\n- The top-left entry $x_{0,0}$ is $0$.\n- For every pair of cells $(r,j)$ and $(s,j+1)$ with $\\lvert r-s\\rvert\\le 1$, the two entries are unequal and their sum is not $5$.\n- In row-major order, every occurrence of $2$, $3$, or $4$ has an earlier $1$, and every occurrence of $3$ has an earlier $2$.\n\nIs it true that for every integer $n>8$,\n$$\n\\begin{aligned}\na(n) ={}& 64a(n-1)+3328a(n-2)-77824a(n-3)\\\\\n&-1441792a(n-4)+28311552a(n-5)\\\\\n&+33554432a(n-6)-1073741824a(n-7).\n\\end{aligned}\n$$",
+      "title": "Hardin’s order-seven recurrence for four-row six-colour arrays (OEIS A233177)"
+    },
+    "zh": {
+      "contribution": "命题要求对每个大于八的宽度，证明四行数组的直接计数满足给定的整数递推式。TrureTuring 的固定声明涵盖同一计数和全部宽度。",
+      "credit": "经验递推式据 R. H. Hardin 的 OEIS A233177 著录。后续形式化证明归于 TrureTuring 贡献者，固定提交 1161e97e2525bf5f234321685d4420c8c52f30a4 中的声明为 HardinA233177Ladder.result。",
+      "motivation": "Hardin 在 OEIS A233177 中定义了一个有限数组计数，并给出经验递推式。该递推式配合宽度二至八的七个计数，可确定从宽度九开始的各项。",
+      "statement": "对每个正整数 $n$，令 $a(n)$ 为元素取自 $\\{0,1,2,3,4,5\\}$ 的 $4\\times n$ 数组 $x$ 的个数。行和列均从 $0$ 起编号。数组须满足以下条件。\n\n- 左上角的元素 $x_{0,0}$ 为 $0$。\n- 对任意满足 $\\lvert r-s\\rvert\\le 1$ 的相邻列格子 $(r,j)$ 和 $(s,j+1)$，两格的元素不相等，且两数之和不为 $5$。\n- 按从上到下、每行从左到右的顺序读取时，每个 $2$、$3$、$4$ 前面都已有一个 $1$，且每个 $3$ 前面都已有一个 $2$。\n\n是否对所有整数 $n>8$ 都有下式？\n$$\n\\begin{aligned}\na(n) ={}& 64a(n-1)+3328a(n-2)-77824a(n-3)\\\\\n&-1441792a(n-4)+28311552a(n-5)\\\\\n&+33554432a(n-6)-1073741824a(n-7).\n\\end{aligned}\n$$",
+      "title": "Hardin 关于四行六色数组的七阶递推猜想（OEIS A233177）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-131459-EBDC-hardin-a233177-four-row-seven-step-recurrence",
+  "review_scope": {
+    "boundary_cases": "Width one has a first cell and no horizontal or diagonal bonds. The recurrence first applies at width nine, when all seven lag widths are at least two.",
+    "correspondence": {
+      "conclusion": "The goal is the positive seven-lag equality of integer-cast counts with the original signs, coefficients and lags at all widths at least nine.",
+      "correspondence": "The two row inequalities encode absolute row distance at most one, r*n+j orders the cells, and substituting width n+9 matches every coefficient and lag in Hardin’s formula.",
+      "definitions": "Fin 4 × Fin n → Fin 6 is the finite array type. Legal checks the first cell, the three bond directions and row-major precedence. The filtered cardinality is a.",
+      "hypotheses": "The array entries are 0 through 5. The top-left cell is 0, tested bonds exclude equal and complementary entries, and earlier colour witnesses are required only when their implications are triggered.",
+      "reviewer": "site-review-p3xMP4mhJc5abK46KnntHhLjzEVuFTzG-o6f_C7tFT4",
+      "scope": "This review covers the four-row empirical recurrence in A233177. Separate source entries give corresponding fixed-height questions for two, three, five and six rows.",
+      "source_statement": "OEIS A233177 NAME fixes the array count, OFFSET starts the sequence at one, and the empirical FORMULA entry asserts this seven-lag recurrence at every width greater than eight."
+    },
+    "dependencies": "The frozen file imports Mathlib and builds the count directly from finite functions, decidable predicates and filtered cardinality. The fixed TrureTuring theorem supplies the proof in a separate solution file.",
+    "domains": "The display defines counts at positive widths, uses zero-based finite cell indices and takes values from the six-colour palette. Recurrence arithmetic takes place over the integers.",
+    "nonvacuity": "Filling all rows with the same alternating column sequence 0,1,0,1 gives a legal array at each positive width and shows that the recurrence quantifies over inhabited array counts.",
+    "preparer": "site-publication-50b935d624dcddd77818ce3337d212997739ebcf",
+    "reviewer": "site-review-p3xMP4mhJc5abK46KnntHhLjzEVuFTzG-o6f_C7tFT4",
+    "source_sha256": "ca0100fc6a217d6273bfdba29d789585e5fd6fd3ff785ebc85408161dd7dcee5",
+    "target_digest": "d85ca5a9c3b06e15b81db051a6a01f7fc38cfe257e52b39a40c7fa4caca4e13b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin"
+    ],
+    "locator": "OEIS A233177, FORMULA (%F), the line beginning “Empirical: a(n) = 64*a(n-1)” and ending “for n>8”. NAME (%N) defines the arrays. OFFSET (%O) is 1,1.",
+    "path": "README.md",
+    "prior_credit": "R. H. Hardin’s OEIS entry records the recurrence as empirical. TrureTuring proves it at every width n > 8 in D5.S3.Combinatorics.TraceAvoidingArrays.HardinA233177Ladder.result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "50b935d624dcddd77818ce3337d212997739ebcf",
+    "sha256": "ca0100fc6a217d6273bfdba29d789585e5fd6fd3ff785ebc85408161dd7dcee5"
+  },
+  "source_digest": "ca0100fc6a217d6273bfdba29d789585e5fd6fd3ff785ebc85408161dd7dcee5",
+  "sources": {
+    "README.md": {
+      "sha256": "ca0100fc6a217d6273bfdba29d789585e5fd6fd3ff785ebc85408161dd7dcee5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef HardinA233177Target.normal {n : ℕ} (A : Fin 4 × Fin n → Fin 6) : Prop :=\n  ∀ p,\n    ((A p = 2 ∨ A p = 3 ∨ A p = 4) →\n      ∃ q, q.1.val * n + q.2.val < p.1.val * n + p.2.val ∧ A q = 1) ∧\n    (A p = 3 →\n      ∃ q, q.1.val * n + q.2.val < p.1.val * n + p.2.val ∧ A q = 2)\n\ndef HardinA233177Target.Legal {n : ℕ} (A : Fin 4 × Fin n → Fin 6) : Prop :=\n  (∃ j : Fin n, j.val = 0 ∧ A (0, j) = 0) ∧\n    (∀ (j : Fin n) (h : j.val + 1 < n) (r s : Fin 4),\n      (r.val ≤ s.val + 1 ∧ s.val ≤ r.val + 1) →\n      A (r, j) ≠ A (s, ⟨j.val + 1, h⟩) ∧\n        (A (r, j)).val + (A (s, ⟨j.val + 1, h⟩)).val ≠ 5) ∧ HardinA233177Target.normal A\n\ninstance HardinA233177Target.instDecidableNormal {n : ℕ} (A : Fin 4 × Fin n → Fin 6) :\n    Decidable (HardinA233177Target.normal A) := inferInstanceAs (Decidable (∀ _, _ ∧ _))\n\nprivate instance HardinA233177Target.instDecidableLegal {n : ℕ} (A : Fin 4 × Fin n → Fin 6) :\n    Decidable (HardinA233177Target.Legal A) := inferInstanceAs (Decidable (_ ∧ _ ∧ _))\n\ndef HardinA233177Target.a (n : ℕ) : ℕ :=\n  (Finset.univ.filter (fun A : Fin 4 × Fin n → Fin 6 => HardinA233177Target.Legal A)).card\n\n/-- The width is n + 9, covering all widths greater than eight. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, (HardinA233177Target.a (n+9) : ℤ) =\n    64 * (HardinA233177Target.a (n+8) : ℤ) + 3328 * (HardinA233177Target.a (n+7) : ℤ) -\n      77824 * (HardinA233177Target.a (n+6) : ℤ) - 1441792 * (HardinA233177Target.a (n+5) : ℤ) +\n      28311552 * (HardinA233177Target.a (n+4) : ℤ) + 33554432 * (HardinA233177Target.a (n+3) : ℤ) -\n      1073741824 * (HardinA233177Target.a (n+2) : ℤ)\n",
+    "state": "preparing",
+    "target_digest": "d85ca5a9c3b06e15b81db051a6a01f7fc38cfe257e52b39a40c7fa4caca4e13b"
+  },
+  "target_id": "proposition"
+}
